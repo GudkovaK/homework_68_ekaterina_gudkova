@@ -2,7 +2,7 @@ from urllib.parse import urlencode
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views import View
 from django.views.generic import FormView, ListView, DetailView, CreateView, UpdateView, DeleteView
@@ -56,12 +56,6 @@ class ArticleDetailView(DetailView):
     template_name = "articles/article_view.html"
     model = Article
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['comments'] = self.object.comments.filter(author='asdqwe')
-        return context
-
-
 class ArticleCreateView(LoginRequiredMixin, CreateView):
     template_name = "articles/article_create.html"
     form_class = ArticleForm
@@ -71,10 +65,6 @@ class ArticleUpdateView(UpdateView):
     template_name = "articles/article_update.html"
     form_class = ArticleForm
     model = Article
-    # queryset = Article.objects.all()
-
-    # def get_success_url(self):
-    #     return reverse("detail", kwargs={"pk": self.object.pk})
 
 class ArticleDeleteView(DeleteView):
     template_name = "articles/delete_confirm.html"
@@ -89,7 +79,3 @@ class ArticleDeleteView(DeleteView):
             kwargs['instance'] = self.object
         return kwargs
 
-    # def post(self, request, *args, **kwargs):
-    #     article = get_object_or_404(Article, pk=self.kwargs.get('pk'))
-    #     article.delete()
-    #     return redirect("list")
