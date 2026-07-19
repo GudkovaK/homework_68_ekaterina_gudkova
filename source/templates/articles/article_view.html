@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load articles_extras %}
 {% block nav %}
     <a class="nav-link" href="{% url 'articles:create' %}">Добавить статью</a>
 {% endblock %}
@@ -18,11 +19,25 @@
                 <p>Теги: {% for tag in article.tags.all %}{{ tag }} {% endfor %}</p>
             </figure>
         </div>
+        {% if request.user.is_authenticated %}
+            <div class="mt-2">
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger like-btn"
+                    data-type="article"
+                    data-id="{{ article.pk }}"
+                    data-url="{% url 'articles:article-like' article.pk %}"
+                >{% if article|is_liked_by:request.user %}Unlike{% else %}Like{% endif %}</button>
+                <span class="likes-count ms-1" data-id="{{ article.pk }}" data-type="article">{{ article.likes.count }}</span>
+            </div>
+        {% else %}
+            <span class="text-muted"><i class="fa-regular fa-heart"></i> {{ article.likes.count }}</span>
+        {% endif %}
         <div class="text-end me-3 mb-3">
-            <a href="{% url 'update' article.pk %}" class="btn btn-outline-warning">
+            <a href="{% url 'articles:update' article.pk %}" class="btn btn-outline-warning">
                 <span>Изменить</span><i class="fa-regular fa-pen-to-square ms-2"></i>
             </a>
-            <a href="{% url 'delete' article.pk %}" class="btn btn-outline-danger">
+            <a href="{% url 'articles:delete' article.pk %}" class="btn btn-outline-danger">
                 <i class="fa-regular fa-trash-can"></i>
             </a>
         </div>
@@ -33,17 +48,24 @@
         </div>
         <div class="card-body">
             {% for comment in article.comments.all %}
-                <p>{{ forloop.counter }}. {{ comment }}</p>
-                {% empty %}
+                <p>{{ forloop.counter }}. {{ comment }}
+                    {% if request.user.is_authenticated %}
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-danger like-btn ms-2"
+                            data-type="comment"
+                            data-id="{{ comment.pk }}"
+                            data-url="{% url 'articles:comment-like' comment.pk %}"
+                        >{% if comment|is_liked_by:request.user %}Анлайк{% else %}Лайк{% endif %}</button>
+                        <span class="likes-count" data-id="{{ comment.pk }}" data-type="comment">{{ comment.likes.count }}</span>
+                    {% else %}
+                        <span class="text-muted"><i class="fa-regular fa-heart"></i> {{ comment.likes.count }}</span>
+                    {% endif %}
+                </p>
+            {% empty %}
                 <p>Комментариев нет</p>
             {% endfor %}
         </div>
-        <div class="text-end me-3 mb-3">
-            <a href="{% url 'articles:comment-create' article.pk %}" class="btn btn-outline-warning">
-                <span>Добавить</span>
-            </a>
-        </div>
-    </div>
     {% include 'partial/article_delete_modal.html' with article=article %}
 
 {% endblock %}

@@ -58,7 +58,7 @@ class Article(BaseModel):
         verbose_name_plural = "Статьи"
 
     def get_absolute_url(self):
-        return reverse("detail", kwargs={"pk": self.pk})
+        return reverse("articles:detail", kwargs={"pk": self.pk})
 
 class ArticleTag(BaseModel):
     article = models.ForeignKey(

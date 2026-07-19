@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load articles_extras %}
 {% block nav %}
     {% if request.user.is_authenticated %}
         <a class="nav-link" href="{% url 'articles:create' %}">Добавить статью</a>
@@ -28,6 +29,20 @@
                         <span>Автор: {% if article.author %}{{ article.author }}{% else %}---{% endif %}</span>
                         <span>Блог: {% if article.blog %}{{ article.blog.title }}{% else %}---{% endif %}</span>
                     </div>
+                    {% if request.user.is_authenticated %}
+                        <div class="mt-2">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger like-btn"
+                                data-type="article"
+                                data-id="{{ article.pk }}"
+                                data-url="{% url 'articles:article-like' article.pk %}"
+                            >{% if article|is_liked_by:request.user %}Unlike{% else %}Like{% endif %}</button>
+                            <span class="likes-count ms-1" data-id="{{ article.pk }}" data-type="article">{{ article.likes.count }}</span>
+                        </div>
+                    {% else %}
+                        <span class="text-muted"><i class="fa-regular fa-heart"></i> {{ article.likes.count }}</span>
+                    {% endif %}
                     <div class="text-end me-3">
                         <a href="{% url 'articles:update' article.pk %}" class="btn btn-outline-warning">
                             <i class="fa-regular fa-pen-to-square"></i>
