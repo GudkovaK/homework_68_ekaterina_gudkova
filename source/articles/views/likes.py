@@ -18,7 +18,7 @@ class ArticleLikeToggleView(LoginRequiredMixin, View):
 
         return JsonResponse({
             'liked':liked,
-            "likes_account": article.likes.count(),
+            "likes_count": article.likes.count(),
         })
 
 class CommentLikeToggleView(LoginRequiredMixin, View):
