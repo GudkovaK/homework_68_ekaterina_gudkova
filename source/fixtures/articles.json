@@ -1,135 +1,120 @@
 [
 {
-    "model": "articles.blog",
-    "pk": 1,
-    "fields": {
-        "title": "blog 1",
-        "content": "content 1"
-    }
+  "model": "articles.article",
+  "pk": 1,
+  "fields": {
+    "title": "Roses is the best",
+    "content": "weewewe",
+    "author": "kate",
+    "created_at": "2026-07-19T10:32:12.486Z",
+    "updated_at": "2026-07-20T07:18:05.640Z",
+    "status": "new"
+  }
 },
 {
-    "model": "articles.blog",
-    "pk": 2,
-    "fields": {
-        "title": "blog 2",
-        "content": "content 2"
-    }
+  "model": "articles.article",
+  "pk": 2,
+  "fields": {
+    "title": "Roses is the best",
+    "content": "weewewety",
+    "author": "kate",
+    "created_at": "2026-07-19T10:35:16.998Z",
+    "updated_at": "2026-07-19T10:35:33.778Z",
+    "status": "new"
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 1,
-    "fields": {
-        "title": "Статья 1",
-        "content": "Описание 1",
-        "author": "Автор 1",
-        "created_at": "2026-05-21T13:39:08.486Z",
-        "updated_at": "2026-05-28T13:22:33.061Z",
-        "status": "moderated",
-        "blog": null
-    }
+  "model": "articles.article",
+  "pk": 3,
+  "fields": {
+    "title": "kr4krmrk4,del,",
+    "content": "mrfkrfmk",
+    "author": "ked,o4rdm",
+    "created_at": "2026-07-20T07:18:32.664Z",
+    "updated_at": "2026-07-20T07:18:32.664Z",
+    "status": "new"
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 2,
-    "fields": {
-        "title": "Статья 2",
-        "content": "Описание 2",
-        "author": "Автор 2",
-        "created_at": "2026-05-21T13:39:24.568Z",
-        "updated_at": "2026-05-28T13:22:33.063Z",
-        "status": "moderated",
-        "blog": null
-    }
+  "model": "articles.comment",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-07-19T10:35:47.490Z",
+    "updated_at": "2026-07-19T10:35:47.490Z",
+    "article": 2,
+    "text": "uwu",
+    "author": "Аноним"
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 3,
-    "fields": {
-        "title": "Статья 3",
-        "content": "Описание 3",
-        "author": "Автор 3",
-        "created_at": "2026-05-21T14:03:05.347Z",
-        "updated_at": "2026-05-28T13:22:33.063Z",
-        "status": "moderated",
-        "blog": null
-    }
+  "model": "articles.comment",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-07-20T07:21:10.470Z",
+    "updated_at": "2026-07-20T07:21:10.470Z",
+    "article": 1,
+    "text": "kmkmk",
+    "author": "Аноним"
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 4,
-    "fields": {
-        "title": "Статья 4",
-        "content": null,
-        "author": "Автор 1",
-        "created_at": "2026-05-21T14:22:00.846Z",
-        "updated_at": "2026-05-28T13:22:33.064Z",
-        "status": "moderated",
-        "blog": null
-    }
+  "model": "articles.articlelike",
+  "pk": 23,
+  "fields": {
+    "created_at": "2026-07-20T07:16:33.804Z",
+    "updated_at": "2026-07-20T07:16:33.804Z",
+    "user": 1,
+    "article": 1
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 5,
-    "fields": {
-        "title": "Статья 5",
-        "content": "Описание 5",
-        "author": "",
-        "created_at": "2026-05-21T14:23:26.182Z",
-        "updated_at": "2026-05-21T14:26:20.298Z",
-        "status": "new",
-        "blog": null
-    }
+  "model": "articles.articlelike",
+  "pk": 24,
+  "fields": {
+    "created_at": "2026-07-20T07:16:35.218Z",
+    "updated_at": "2026-07-20T07:16:35.218Z",
+    "user": 1,
+    "article": 2
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 6,
-    "fields": {
-        "title": "статья 6",
-        "content": "описание 6",
-        "author": "Автор 1",
-        "created_at": "2026-05-21T14:28:20.451Z",
-        "updated_at": "2026-05-28T13:22:33.064Z",
-        "status": "moderated",
-        "blog": null
-    }
+  "model": "articles.articlelike",
+  "pk": 26,
+  "fields": {
+    "created_at": "2026-07-20T07:17:53.068Z",
+    "updated_at": "2026-07-20T07:17:53.068Z",
+    "user": 2,
+    "article": 2
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 7,
-    "fields": {
-        "title": "статья 7",
-        "content": "описание 7",
-        "author": "Автор 1",
-        "created_at": "2026-05-21T14:30:13.558Z",
-        "updated_at": "2026-05-28T13:22:33.064Z",
-        "status": "moderated",
-        "blog": null
-    }
+  "model": "articles.articlelike",
+  "pk": 27,
+  "fields": {
+    "created_at": "2026-07-20T07:18:34.469Z",
+    "updated_at": "2026-07-20T07:18:34.469Z",
+    "user": 2,
+    "article": 3
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 8,
-    "fields": {
-        "title": "статья 8",
-        "content": "описание 8",
-        "author": "Автор 2",
-        "created_at": "2026-05-21T14:30:17.644Z",
-        "updated_at": "2026-05-28T13:22:33.064Z",
-        "status": "moderated",
-        "blog": null
-    }
+  "model": "articles.commentlike",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-07-20T07:21:02.951Z",
+    "updated_at": "2026-07-20T07:21:02.951Z",
+    "user": 2,
+    "comment": 1
+  }
 },
 {
-    "model": "articles.article",
-    "pk": 27,
-    "fields": {
-        "title": "Статья 9",
-        "content": "Описание 9",
-        "author": "Автор 2",
-        "created_at": "2026-06-03T09:49:29.678Z",
-        "updated_at": "2026-06-03T09:49:29.678Z",
-        "status": "new",
-        "blog": null
-    }
+  "model": "articles.commentlike",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-07-20T07:21:13.586Z",
+    "updated_at": "2026-07-20T07:21:13.586Z",
+    "user": 2,
+    "comment": 2
+  }
 }
 ]
