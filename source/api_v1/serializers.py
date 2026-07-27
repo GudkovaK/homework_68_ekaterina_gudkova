@@ -1,6 +1,6 @@
 from rest_framework import serializers
-
-from articles.models import Article, Comment, Tag, status_choices
+from articles.models import Article, Comment, Tag
+from articles.models.article import status_choices
 
 
 class ArticleSerializer(serializers.Serializer):
